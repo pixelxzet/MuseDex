@@ -20,7 +20,7 @@ the License.
 Change notice (Apache License 2.0, section 4(b)):
 MuseDex is a modified fork of Diehao v0.7.0. Changes made in this fork include
 an Indonesian (Bahasa Indonesia) user interface; a new product name, icon, and
-app identifier (dev.musedex.app, temporary); removal of the upstream community
+app identifier (io.github.pixelxzet.musedex); removal of the upstream community
 links, sponsor QR codes, default update endpoint, and default sync relay; and
 renaming of internal packages and components from Diehao to MuseDex. Internal
 data formats and protocol identifiers inherited from Diehao are intentionally

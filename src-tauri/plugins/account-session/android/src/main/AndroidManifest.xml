@@ -12,26 +12,26 @@
 
     <application android:networkSecurityConfig="@xml/maam_network_security_config">
         <provider
-            android:name="dev.musedex.app.AccountDownloadFileProvider"
+            android:name="io.github.pixelxzet.musedex.AccountDownloadFileProvider"
             android:authorities="${applicationId}.downloadprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/maam_download_paths" />
         </provider>
         <activity
-            android:name="dev.musedex.app.AccountWebActivity"
+            android:name="io.github.pixelxzet.musedex.AccountWebActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode"
             android:windowSoftInputMode="adjustResize"
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
-            android:name="dev.musedex.app.QrScannerActivity"
+            android:name="io.github.pixelxzet.musedex.QrScannerActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
-            android:name="dev.musedex.app.OAuthCallbackActivity"
+            android:name="io.github.pixelxzet.musedex.OAuthCallbackActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:noHistory="true"

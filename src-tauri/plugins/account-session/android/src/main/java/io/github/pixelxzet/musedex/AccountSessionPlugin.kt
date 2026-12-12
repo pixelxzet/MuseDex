@@ -1,4 +1,4 @@
-package dev.musedex.app
+package io.github.pixelxzet.musedex
 
 import android.app.Activity
 import android.content.ClipData

@@ -30,7 +30,7 @@ abstract class BuildSingBox @Inject constructor(
 }
 
 android {
-    namespace = "dev.musedex.app.session"
+    namespace = "io.github.pixelxzet.musedex.session"
     compileSdk = 36
 
     defaultConfig {

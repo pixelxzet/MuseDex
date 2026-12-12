@@ -4,7 +4,7 @@
 
 > **MuseDex** is a free, open-source fork of [Diehao (叠号 / Multi-Agent Account Manager)](https://github.com/ldjx7/multi-agent-account-manager) by **ldjx7**, licensed under the [Apache License 2.0](LICENSE). MuseDex is not affiliated with or endorsed by the original author, Meta, or any AI service provider; "Muse" and other names belong to their respective owners. MuseDex changes include an Indonesian (Bahasa Indonesia) interface, its own product name and identity, and no default connection to the upstream update or sync-relay servers. See [NOTICE](NOTICE) for the change notice.
 >
-> MuseDex does not have its own public release repository yet, so there are no official installer downloads for now; please build from source. The app identifier `dev.musedex.app` is temporary and may change before the first public release.
+> MuseDex lives at [github.com/pixelxzet/MuseDex](https://github.com/pixelxzet/MuseDex). No installer release has been published yet; until the first release appears on the [Releases page](https://github.com/pixelxzet/MuseDex/releases), please build from source.
 
 A cross-platform (macOS / Windows / Android / iOS) multi-account isolation, quick-switching, and multi-agent collaboration workbench built with Tauri 2. Installed app name: **MuseDex**. Collect your AI accounts like cards in a catalog: isolated sign-ins, quotas at a glance, one-click switching, and group chats where several AIs work together.
 
@@ -170,7 +170,7 @@ For Muse/Meta or services where embedded OAuth is blocked, click **+ Add → Imp
 
 ## Download & Installation
 
-MuseDex has no official installer downloads yet (its own release repository does not exist yet). Build from source; release artifacts are named `musedex-*`:
+MuseDex has no published installer release yet. Once published, installers will be on the [GitHub Releases page](https://github.com/pixelxzet/MuseDex/releases); until then, build from source. Release artifacts are named `musedex-*`:
 
 | Platform | File | Requirements |
 | --- | --- | --- |

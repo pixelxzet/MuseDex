@@ -2803,24 +2803,24 @@ fn resolve_default_app_data_dir() -> Option<std::path::PathBuf> {
       std::path::PathBuf::from(home)
         .join("Library")
         .join("Application Support")
-        .join("dev.musedex.app")
+        .join("io.github.pixelxzet.musedex")
     });
   }
   #[cfg(windows)]
   {
     return std::env::var_os("APPDATA")
-      .map(|appdata| std::path::PathBuf::from(appdata).join("dev.musedex.app"));
+      .map(|appdata| std::path::PathBuf::from(appdata).join("io.github.pixelxzet.musedex"));
   }
   #[cfg(all(not(target_os = "macos"), not(windows)))]
   {
     if let Some(xdg) = std::env::var_os("XDG_DATA_HOME").filter(|v| !v.is_empty()) {
-      return Some(std::path::PathBuf::from(xdg).join("dev.musedex.app"));
+      return Some(std::path::PathBuf::from(xdg).join("io.github.pixelxzet.musedex"));
     }
     std::env::var_os("HOME").map(|home| {
       std::path::PathBuf::from(home)
         .join(".local")
         .join("share")
-        .join("dev.musedex.app")
+        .join("io.github.pixelxzet.musedex")
     })
   }
 }

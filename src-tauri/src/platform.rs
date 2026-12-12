@@ -3008,7 +3008,7 @@ fn ensure_cue_callback_scheme_registered(app_data_dir: &Path) -> Result<(), Stri
   let url_types_json =
     r#"[{"CFBundleURLName":"Cue Auth Callback","CFBundleURLSchemes":["cuedev"]}]"#;
   let plutil_args: [&[&str]; 5] = [
-    &["-replace", "CFBundleIdentifier", "-string", "dev.musedex.app.cue-relay"],
+    &["-replace", "CFBundleIdentifier", "-string", "io.github.pixelxzet.musedex.cue-relay"],
     &["-replace", "CFBundleName", "-string", "MuseDex"],
     &["-replace", "CFBundleDisplayName", "-string", "MuseDex"],
     &["-replace", "LSUIElement", "-bool", "true"],

@@ -1,4 +1,4 @@
-package dev.musedex.app
+package io.github.pixelxzet.musedex
 
 import android.net.Uri
 import app.tauri.plugin.Channel

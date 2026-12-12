@@ -4,7 +4,7 @@
 
 > **MuseDex** 是 [Diehao（叠号 / Multi-Agent Account Manager）](https://github.com/ldjx7/multi-agent-account-manager) 的免费开源 fork，由原作者 **ldjx7** 的项目衍生，遵循 [Apache License 2.0](LICENSE)。MuseDex 与原作者、Meta 以及各 AI 服务提供商均无隶属或背书关系；“Muse” 等名称归其各自权利人所有。MuseDex 的主要改动包括：新增 Bahasa Indonesia（印度尼西亚语）界面、独立的产品名称与标识、默认不连接上游的更新服务器与同步中转服务器。修改说明见 [NOTICE](NOTICE)。
 >
-> MuseDex 目前还没有自己的公开发布仓库，暂时没有官方安装包下载；请从源码构建。应用标识 `dev.musedex.app` 为临时标识，正式发布前可能变更。
+> MuseDex 的仓库为 [github.com/pixelxzet/MuseDex](https://github.com/pixelxzet/MuseDex)。目前尚未发布安装包；在 [Releases 页面](https://github.com/pixelxzet/MuseDex/releases) 出现首个版本之前，请从源码构建。
 
 基于 Tauri 2 构建的跨平台（macOS / Windows / Android / iOS）AI 助手多账号隔离与快速切换工具，安装后应用名称为 **MuseDex**。把你的 AI 账号像卡片一样收进一个目录：独立登录、额度一目了然、一键切换，还能让多个 AI 组队讨论。
 
@@ -296,7 +296,7 @@
 
 ## 下载与安装
 
-MuseDex 暂时没有官方安装包下载（自己的发布仓库尚未建立）。以下为各平台的构建/安装说明，构建产物命名为 `musedex-*`：
+MuseDex 尚未发布安装包。发布后可在 [GitHub Releases 页面](https://github.com/pixelxzet/MuseDex/releases) 下载；在此之前请从源码构建。以下为各平台的构建/安装说明，构建产物命名为 `musedex-*`：
 
 | 平台 | 下载文件 | 架构 / 系统要求 |
 | --- | --- | --- |
@@ -327,7 +327,7 @@ MuseDex 暂时没有官方安装包下载（自己的发布仓库尚未建立）
 
    - **解决方法二（系统设置放行）**：先点击一次「取消」，随后打开「系统设置 → 隐私与安全性」，在页面底部找到被拦截提示并点击「仍要打开」。
    - 若直接打开 `.dmg` 也提示异常，可先在终端对 `.dmg` 执行一次 `xattr -d com.apple.quarantine ~/Downloads/account-manager-macos-universal.dmg`。
-3. **数据保留**：账号配置保存在 `~/Library/Application Support/dev.musedex.app/`，Web 登录态保存在系统 `WKWebsiteDataStore` 中。后续覆盖安装或应用内更新均不会丢失已登录账号。
+3. **数据保留**：账号配置保存在 `~/Library/Application Support/io.github.pixelxzet.musedex/`，Web 登录态保存在系统 `WKWebsiteDataStore` 中。后续覆盖安装或应用内更新均不会丢失已登录账号。
 
 ### Windows 安装注意事项
 
@@ -344,7 +344,7 @@ MuseDex 暂时没有官方安装包下载（自己的发布仓库尚未建立）
 3. **WebView2 运行时依赖**：
    - 依赖系统内置的 Microsoft Edge WebView2 Runtime。Windows 11 默认已自带；部分精简版或老旧 Windows 10 若首次打开空白或无法启动，请前往 [Microsoft Edge WebView2 官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/) 安装「常青独立安装程序（x64）」。
 4. **安装权限与数据保留**：
-   - 如安装到受系统保护目录需通过 UAC 授权。账号配置与各账号独立 WebView2 数据目录均保存在 `%APPDATA%\dev.musedex.app\`，覆盖安装或应用内更新均不会清除已有登录状态。
+   - 如安装到受系统保护目录需通过 UAC 授权。账号配置与各账号独立 WebView2 数据目录均保存在 `%APPDATA%\io.github.pixelxzet.musedex\`，覆盖安装或应用内更新均不会清除已有登录状态。
 
 ### Android 安装注意事项
 

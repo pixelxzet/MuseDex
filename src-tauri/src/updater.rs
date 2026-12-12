@@ -6,14 +6,19 @@ use tauri::AppHandle;
 use tauri::Emitter;
 use url::Url;
 
-// MuseDex update checks are disabled for now: the fork does not have its own
-// public repository yet, and it must never download updates from the upstream
-// project's releases. Point these endpoints at the MuseDex repository (and set
-// UPDATES_ENABLED to true) once that repository exists.
-const UPDATES_ENABLED: bool = false;
-const LATEST_MANIFEST_URL: &str = "";
-const GITHUB_LATEST_API_URL: &str = "";
-const RELEASES_PAGE_URL: &str = "";
+// MuseDex updates come only from the MuseDex repository's GitHub Releases.
+// The release workflow publishes a latest.json manifest (version, per-platform
+// download URLs, SHA-256 digests) next to the installers; downloads are
+// restricted to HTTPS on GitHub hosts and verified against the SHA-256 from
+// the manifest (or the GitHub API asset digest as fallback). Before the first
+// release exists both endpoints return 404 and the check ends gracefully as
+// "no update available".
+const UPDATES_ENABLED: bool = true;
+const LATEST_MANIFEST_URL: &str =
+  "https://github.com/pixelxzet/MuseDex/releases/latest/download/latest.json";
+const GITHUB_LATEST_API_URL: &str =
+  "https://api.github.com/repos/pixelxzet/MuseDex/releases/latest";
+const RELEASES_PAGE_URL: &str = "https://github.com/pixelxzet/MuseDex/releases";
 
 static UPDATE_IN_FLIGHT: AtomicBool = AtomicBool::new(false);
 
@@ -334,7 +339,7 @@ pub async fn check_for_updates(app: &AppHandle) -> Result<UpdateCheckResult, Str
       current_version: current_version.clone(),
       latest_version: current_version,
       has_update: false,
-      release_notes: "MuseDex 还没有自己的发布仓库，暂时无法检查更新。".to_string(),
+      release_notes: "更新检查已禁用。".to_string(),
       pub_date: None,
       download_url: None,
       sha256: None,
@@ -845,7 +850,7 @@ pub async fn download_and_install_update(
   req: InstallUpdateRequest,
 ) -> Result<InstallUpdateOutcome, String> {
   if !UPDATES_ENABLED {
-    return Err("MuseDex 还没有自己的发布仓库，暂时无法下载更新。".to_string());
+    return Err("更新检查已禁用。".to_string());
   }
   let validated_url = validate_download_url(&req.download_url)?;
   let _guard = UpdateLockGuard::try_acquire()?;
