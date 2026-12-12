@@ -1,10 +1,12 @@
-name = "maam-sync-relay"
+name = "musedex-sync-relay"
 main = "src/index.js"
 compatibility_date = "2026-01-01"
 
-routes = [
-  { pattern = "sync.ldjx7.qzz.io", custom_domain = true }
-]
+# MuseDex ships without a default relay domain. Bind your own domain here if
+# you deploy this worker for yourself, e.g.:
+# routes = [
+#   { pattern = "sync.example.com", custom_domain = true }
+# ]
 
 [[durable_objects.bindings]]
 name = "RELAY_DROPS"

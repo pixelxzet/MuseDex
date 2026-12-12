@@ -136,7 +136,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
     .setup(|app, api| {
       #[cfg(target_os = "android")]
       let handle =
-        api.register_android_plugin("com.ldjx.accountmanager", "AccountSessionPlugin")?;
+        api.register_android_plugin("dev.musedex.app", "AccountSessionPlugin")?;
       #[cfg(target_os = "ios")]
       let handle = api.register_ios_plugin(init_plugin_account_session)?;
       app.manage(MobileSessionBridge(handle));
@@ -163,13 +163,13 @@ pub async fn subscribe_events(
 }
 
 #[cfg(mobile)]
-pub async fn set_ui_language(app: &AppHandle, english: bool) -> Result<(), String> {
+pub async fn set_ui_language(app: &AppHandle, language: &str) -> Result<(), String> {
   let bridge = app.state::<MobileSessionBridge<tauri::Wry>>();
   bridge
     .0
     .run_mobile_plugin_async::<serde_json::Value>(
       "setUiLanguage",
-      serde_json::json!({ "english": english }),
+      serde_json::json!({ "language": language }),
     )
     .await
     .map(|_| ())

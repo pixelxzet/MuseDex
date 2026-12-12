@@ -1,4 +1,4 @@
-package com.ldjx.accountmanager
+package dev.musedex.app
 
 import android.net.Uri
 import app.tauri.plugin.Channel

@@ -1,6 +1,6 @@
 const I18N = {
   zh: {
-    brand: "叠号伴侣",
+    brand: "MuseDex伴侣",
     connected: "已连接",
     connecting: "连接中",
     authenticating: "鉴权中",
@@ -8,16 +8,16 @@ const I18N = {
     auth_failed: "密钥错误",
     port: "本地端口",
     token: "配对密钥",
-    tokenPlaceholder: "从叠号设置复制密钥",
+    tokenPlaceholder: "从MuseDex设置复制密钥",
     saveReconnect: "保存并重连",
-    cfgHint: "在叠号桌面端「设置 → Chrome 浏览器伴侣」开启服务并复制配对密钥。",
-    noAccounts: "暂无可用已登录账号，请在叠号登录或配置 API/CLI",
-    connectFirst: "请先在右上角⚙配置并连接叠号桌面端...",
+    cfgHint: "在MuseDex桌面端「设置 → Chrome 浏览器伴侣」开启服务并复制配对密钥。",
+    noAccounts: "暂无可用已登录账号，请在MuseDex登录或配置 API/CLI",
+    connectFirst: "请先在右上角⚙配置并连接MuseDex桌面端...",
     modeChat: "页面问答",
     modeAgent: "自动操控",
     includePage: "带网页",
     includeShot: "带截图",
-    emptyTitle: "使用叠号里的任意 AI 操控当前浏览器",
+    emptyTitle: "使用MuseDex里的任意 AI 操控当前浏览器",
     emptyDesc: "支持 Muse、Hark、Cue、ChatGPT Dot、小豆及自定义 API/CLI，保留各账号独立登录态与代理。",
     inputPlaceholderChat: "针对当前网页提问（Enter 发送，Shift+Enter 换行）",
     inputPlaceholderAgent: "输入要自动完成的网页任务，例如：提取本页价格并填入表格（Enter 启动）",
@@ -75,7 +75,7 @@ const I18N = {
     updateRetryBtn: "重试",
   },
   en: {
-    brand: "Diehao Companion",
+    brand: "MuseDex Companion",
     connected: "Connected",
     connecting: "Connecting",
     authenticating: "Auth...",
@@ -83,16 +83,16 @@ const I18N = {
     auth_failed: "Bad Token",
     port: "Local Port",
     token: "Pair Token",
-    tokenPlaceholder: "Paste token from Diehao settings",
+    tokenPlaceholder: "Paste token from MuseDex settings",
     saveReconnect: "Save & Reconnect",
-    cfgHint: "Enable Chrome Companion in Diehao Desktop Settings and copy the pair token.",
-    noAccounts: "No signed-in accounts available in Diehao",
-    connectFirst: "Configure and connect to Diehao Desktop first...",
+    cfgHint: "Enable Chrome Companion in MuseDex Desktop Settings and copy the pair token.",
+    noAccounts: "No signed-in accounts available in MuseDex",
+    connectFirst: "Configure and connect to MuseDex Desktop first...",
     modeChat: "Page Chat",
     modeAgent: "Auto Agent",
     includePage: "Page Text",
     includeShot: "Screenshot",
-    emptyTitle: "Control Chrome with Any Account in Diehao",
+    emptyTitle: "Control Chrome with Any Account in MuseDex",
     emptyDesc: "Supports Muse, Hark, Cue, ChatGPT Dot, Xiaodou and Custom API/CLI with isolated sessions and proxies.",
     inputPlaceholderChat: "Ask about this page (Enter to send, Shift+Enter for newline)",
     inputPlaceholderAgent: "Describe the browser task to automate (Enter to start)",
@@ -149,11 +149,90 @@ const I18N = {
     updateNowBtn: "Update now",
     updateRetryBtn: "Retry",
   },
+  id: {
+    brand: "Pendamping MuseDex",
+    connected: "Terhubung",
+    connecting: "Menghubungkan",
+    authenticating: "Autentikasi...",
+    disconnected: "Tidak terhubung",
+    auth_failed: "Token tidak valid",
+    port: "Port Lokal",
+    token: "Token Pairing",
+    tokenPlaceholder: "Tempel token dari pengaturan MuseDex",
+    saveReconnect: "Simpan & Hubungkan Ulang",
+    cfgHint: "Aktifkan Pendamping Chrome di pengaturan MuseDex Desktop, lalu salin token pairing.",
+    noAccounts: "Tidak ada akun yang sudah masuk di MuseDex",
+    connectFirst: "Atur dan hubungkan ke MuseDex Desktop terlebih dahulu...",
+    modeChat: "Chat Halaman",
+    modeAgent: "Agen Otomatis",
+    includePage: "Teks Halaman",
+    includeShot: "Screenshot",
+    emptyTitle: "Kendalikan Chrome dengan Akun Apa Pun di MuseDex",
+    emptyDesc: "Mendukung Muse, Hark, Cue, ChatGPT Dot, Xiaodou, dan API/CLI kustom dengan sesi dan proxy yang terpisah.",
+    inputPlaceholderChat: "Tanyakan tentang halaman ini (Enter untuk mengirim, Shift+Enter untuk baris baru)",
+    inputPlaceholderAgent: "Jelaskan tugas browser yang ingin diotomatiskan (Enter untuk memulai)",
+    clear: "Bersihkan",
+    stop: "Berhenti",
+    send: "Kirim",
+    you: "Anda",
+    externalTag: "API/CLI",
+    visionTag: "Vision",
+    approvalTitle: "Persetujuan Tindakan Sensitif",
+    approveBtn: "Izinkan",
+    rejectBtn: "Tolak",
+    userStepTitle: "Perlu Langkah Manual",
+    resumeBtn: "Selesai, Lanjutkan",
+    cancelled: "Tugas dibatalkan",
+    stepPrefix: "Langkah",
+    loadingReply: "Berpikir...",
+    takeoverBtn: "Ambil Alih",
+    engineCdp: "CDP",
+    engineDom: "DOM",
+    clipBtn: "Klip",
+    clipSave: "Simpan ke Catatan",
+    clipClose: "Tutup",
+    clipSaving: "Menyimpan...",
+    clipSaved: "Disimpan ke \"{0}\"",
+    saveReplyNote: "Simpan Catatan",
+    savedReplyNote: "Tersimpan ✓",
+    noteConfirm: "Konfirmasi",
+    noteReject: "Abaikan",
+    noteUndo: "Urungkan",
+    noteStatusExecuted: "Diterapkan",
+    noteStatusPending: "Menunggu",
+    noteStatusRejected: "Diabaikan",
+    noteStatusUndone: "Diurungkan",
+    noteStatusError: "Gagal",
+    noteKindCreate: "Baru",
+    noteKindAppend: "Tambah",
+    noteKindReplace: "Tulis Ulang",
+    noteKindDelete: "Hapus",
+    noteKindRead: "Baca",
+    refreshAccountsTitle: "Muat ulang akun",
+    settingsTitle: "Pengaturan koneksi",
+    includeShotTitle: "Hanya berfungsi pada akun yang mendukung input gambar",
+    clipNoteTitle: "Simpan isi halaman ke Buku Catatan",
+    clipTitlePlaceholder: "Judul catatan (kosong = judul halaman)",
+    clipModeCreate: "Catatan Baru",
+    clipModeAppend: "Tambahkan ke Catatan",
+    clipScopeAuto: "Cerdas (teks terpilih atau halaman)",
+    clipScopePage: "Teks terlihat lengkap",
+    updateReloading: "Memperbarui ekstensi otomatis ke v{0}…",
+    updatePendingIdle: "v{0} siap — akan diperbarui otomatis setelah tugas selesai",
+    updateUpdated: "✓ Diperbarui otomatis ke v{0}",
+    updateManualRequired: "MuseDex Desktop telah diperbarui ke v{0} (saat ini v{1}). Muat ulang folder hasil ekstrak jika menggunakan folder kustom",
+    updateNowBtn: "Perbarui sekarang",
+    updateRetryBtn: "Coba lagi",
+  },
 };
 
 const RELOAD_SNAPSHOT_KEY = "diehao_reload_snapshot";
 
-let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+let lang = (navigator.language || "").toLowerCase().startsWith("zh")
+  ? "zh"
+  : (navigator.language || "").toLowerCase().startsWith("id")
+    ? "id"
+    : "en";
 let mode = "chat";
 let state = {
   connectionStatus: "disconnected",
@@ -170,16 +249,16 @@ let messages = []; // { id, role: 'user'|'assistant'|'error', label, text, steps
 const $ = (sel) => document.querySelector(sel);
 
 function tr(key) {
-  return I18N[lang][key] || I18N.zh[key] || key;
+  return I18N[lang][key] || I18N.en[key] || I18N.zh[key] || key;
 }
 
 function applyLanguage() {
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.title = tr("brand");
   const ver = chrome.runtime.getManifest?.()?.version || "";
   const verEl = $("#version-badge");
   if (verEl) verEl.textContent = ver ? `v${ver}` : "";
-  $("#lang-btn").textContent = lang === "zh" ? "EN" : "中";
+  $("#lang-btn").textContent = lang === "zh" ? "EN" : lang === "en" ? "ID" : "中";
   $("#refresh-btn").title = tr("refreshAccountsTitle");
   $("#settings-toggle-btn").title = tr("settingsTitle");
   $("#wrap-include-shot").title = tr("includeShotTitle");
@@ -793,7 +872,7 @@ $("#settings-toggle-btn").addEventListener("click", () => {
 });
 
 $("#lang-btn").addEventListener("click", () => {
-  lang = lang === "zh" ? "en" : "zh";
+  lang = lang === "zh" ? "en" : lang === "en" ? "id" : "zh";
   void chrome.storage.local.set({ diehao_panel_lang: lang });
   applyLanguage();
 });
@@ -919,7 +998,7 @@ async function bootstrap() {
     "diehao_panel_mode",
     RELOAD_SNAPSHOT_KEY,
   ]);
-  if (saved?.diehao_panel_lang === "zh" || saved?.diehao_panel_lang === "en") {
+  if (["zh", "en", "id"].includes(saved?.diehao_panel_lang)) {
     lang = saved.diehao_panel_lang;
   }
   if (typeof saved?.diehao_selected_account === "string") {

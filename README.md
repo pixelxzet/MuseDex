@@ -1,19 +1,12 @@
-# 叠号（Multi-Agent Account Manager）
+# MuseDex
 
 **简体中文** | [English](README.en.md)
 
-[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0064e0?style=flat-square)](https://linux.do/)
+> **MuseDex** 是 [Diehao（叠号 / Multi-Agent Account Manager）](https://github.com/ldjx7/multi-agent-account-manager) 的免费开源 fork，由原作者 **ldjx7** 的项目衍生，遵循 [Apache License 2.0](LICENSE)。MuseDex 与原作者、Meta 以及各 AI 服务提供商均无隶属或背书关系；“Muse” 等名称归其各自权利人所有。MuseDex 的主要改动包括：新增 Bahasa Indonesia（印度尼西亚语）界面、独立的产品名称与标识、默认不连接上游的更新服务器与同步中转服务器。修改说明见 [NOTICE](NOTICE)。
+>
+> MuseDex 目前还没有自己的公开发布仓库，暂时没有官方安装包下载；请从源码构建。应用标识 `dev.musedex.app` 为临时标识，正式发布前可能变更。
 
-## 加入「叠号」AI 交流群
-
-<p>
-  <img src="public/community-qr.jpg" alt="叠号 QQ 交流群二维码" width="220" />
-  <img src="public/community-wechat-qr.jpg" alt="叠号微信交流群二维码" width="220" />
-</p>
-
-> 问题反馈 · 许愿新 AI 平台适配 · 交流多账号玩法｜QQ 群号 **`1134249277`** · 微信扫码入群 · [Telegram 交流群](https://t.me/+MvesIGdQFGxiODk9)
-
-基于 Tauri 2 构建的跨平台（macOS / Windows / Android / iOS）AI 助手多账号隔离与快速切换工具，安装后应用名称为 **叠号**。
+基于 Tauri 2 构建的跨平台（macOS / Windows / Android / iOS）AI 助手多账号隔离与快速切换工具，安装后应用名称为 **MuseDex**。把你的 AI 账号像卡片一样收进一个目录：独立登录、额度一目了然、一键切换，还能让多个 AI 组队讨论。
 
 ## 支持服务与核心特性
 
@@ -38,10 +31,10 @@
   - **小豆 / ChatGPT Dot**：全协议原生直连通道（Dot 支持 `localhost:1455` 官方 OAuth 回调与 `/backend-api/wham/usage` 实时限额同步），无需驻留对应网页即可收发与参与群聊。
   - **轻量单聊卡片（Hark / Muse 一键切换）**：支持在账号行 ⚡ 图标或「账号设置」中开启原生轻量单聊（直接对话、自动审批与交互授权卡片、Markdown 链接外链跳转、导出对话与全文搜索），也支持在设置中一键将 Muse / Hark 全部切至轻量模式，释放右侧/后台 WebView 内存；遇到复杂网页操作可一键切回网页端。
 - **Chrome / Edge 浏览器伴侣扩展（桌面端）**：
-  - 内置 Chromium 浏览器扩展（`v0.2.7`），在浏览器侧边栏直接调用叠号多账号问答与读取当前网页内容，也可下达自动化任务自动点击/输入/翻页/保存笔记（密码框、付款、删除等高危操作前强制人工确认，并支持网页人工接管浮层）。
-  - 桌面端 **设置 → 扩展与通道** 提供 **「一键准备扩展目录」** 引导拖拽安装，且扩展版本随叠号客户端在空闲时自动热更新重载，支持中英文随侧栏/浏览器切换。
+  - 内置 Chromium 浏览器扩展（`v0.2.7`），在浏览器侧边栏直接调用MuseDex多账号问答与读取当前网页内容，也可下达自动化任务自动点击/输入/翻页/保存笔记（密码框、付款、删除等高危操作前强制人工确认，并支持网页人工接管浮层）。
+  - 桌面端 **设置 → 扩展与通道** 提供 **「一键准备扩展目录」** 引导拖拽安装，且扩展版本随MuseDex客户端在空闲时自动热更新重载，支持中英文随侧栏/浏览器切换。
 - **外部消息通道（微信 iLink / QQ 机器人，桌面端）**：
-  - 支持通过 **微信扫码绑定（iLink）** 或 **QQ 机器人（AppID / AppSecret）** 接入外部聊天软件，直接在微信/QQ 中向叠号指定单聊账号或群聊发消息并接收回复。
+  - 支持通过 **微信扫码绑定（iLink）** 或 **QQ 机器人（AppID / AppSecret）** 接入外部聊天软件，直接在微信/QQ 中向MuseDex指定单聊账号或群聊发消息并接收回复。
   - 支持发送者白名单防误触、一键加入白名单，以及 **智能汇总 / 全部成员回复** 两种回推模式。
 - **全局笔记本与 AI 读写（全端）**：
   - 内置跨端同步的 **Markdown 全局笔记本**，支持新建、置顶、标签分类、Markdown 预览、导出 `.md`、引用插入单聊/群聊上下文，以及一键收藏 AI 回复。
@@ -62,8 +55,8 @@
 - **多端端到端加密同步（四端互通）**：
   - **支持按账号勾选同步/导出** 与独立 **「包含账号代理与代理池配置」** 开关（默认关闭，跨设备推荐关闭），可一并增量合并 **代理池与全局笔记本**。
   - **局域网直传扫码**：自动过滤代理 TUN / 虚拟网卡并识别真实物理局域网 IP，使用 `AES-256-GCM` 端到端加密，3 分钟或最多 3 次拉取后自动关闭；iOS / Android 支持原生相机扫码一键拉取合并。
-  - **可选 Cloudflare 零知识加密中转通道（默认关闭）**：跨网或开启代理不便局域网直连时可手动开启（默认接入 `https://sync.ldjx7.qzz.io`，也可自建 [`relay-worker/`](relay-worker)）；本地生成一次性 256-bit 密钥且仅含于二维码/同步串中，服务端仅暂存密文、3 分钟或拉取后立即销毁。
-  - **自建实时同步服务 & WebDAV 无感同步**：支持部署自己的 **Docker 同步镜像**（`ghcr.io/ldjx7/diehao-sync-server:latest`，[`sync-server/`](sync-server)）或 **Cloudflare Workers 一键部署**（[`sync-server-cf/`](sync-server-cf)，[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)），实现 WebSocket 毫秒级实时收发群聊/单聊/笔记与端到端加密媒体互通；也保留 **WebDAV**（坚果云/Nextcloud/AList/NAS）加密自动同步、3 秒变更自动推送、切回前台自动恢复及 `maam-cloud-cfg://` 配置二维码一键绑定。
+  - **可选 Cloudflare 零知识加密中转通道（默认关闭）**：跨网或开启代理不便局域网直连时可手动开启（需自建 [`relay-worker/`](relay-worker)，MuseDex 不内置默认中转服务器）；本地生成一次性 256-bit 密钥且仅含于二维码/同步串中，服务端仅暂存密文、3 分钟或拉取后立即销毁。
+  - **自建实时同步服务 & WebDAV 无感同步**：支持部署自己的 **Docker 同步镜像**（[`sync-server/`](sync-server)）或 **Cloudflare Workers 一键部署**（[`sync-server-cf/`](sync-server-cf)，deploy with Wrangler），实现 WebSocket 毫秒级实时收发群聊/单聊/笔记与端到端加密媒体互通；也保留 **WebDAV**（坚果云/Nextcloud/AList/NAS）加密自动同步、3 秒变更自动推送、切回前台自动恢复及 `maam-cloud-cfg://` 配置二维码一键绑定。
   - **`.maam` 加密备份文件**：支持导出与导入账号配置、代理、时区、群聊及隔离容器 Cookie 登录态；落盘采用只增不删的增量合并，保留本地已有数据。
 - **同代理防限流、保活上限与检测频控（桌面端）**：
   - 支持「同代理仅保活当前账号」、自定义 **「后台保活窗口上限」（`2–24`）**、**「后台空闲自动回收」（分钟）** 与「后台静默保活 / 额度检测间隔」（`0–120` 分钟，设为 `0` 仅手动刷新）。
@@ -151,7 +144,7 @@
 
 1. 当需要让家宽/静态住宅落地 IP 经由高速中转线路访问，且本机不想开启系统全局代理时，在 **「路由器代理池」** 顶部勾选 **「全局前置线路代理（二级中转，免开本机系统代理）」**。
 2. 选择一个中转代理池（或特定池内节点）或直接手填前置节点地址（如 `http://127.0.0.1:7890` / `socks5://...`），按需勾选 **「绕过系统 TUN 直连节点」** 后点击 **「保存前置线路」**。
-3. 打开对应账号的 **「账号设置」**，勾选 **「经全局前置线路中转（二级链式代理：前置线路 → 落地 IP）」**，叠号会在本地自动建立链式隧道完成「前置线路 → 落地 IP」双层访问。
+3. 打开对应账号的 **「账号设置」**，勾选 **「经全局前置线路中转（二级链式代理：前置线路 → 落地 IP）」**，MuseDex会在本地自动建立链式隧道完成「前置线路 → 落地 IP」双层访问。
 
 <p align="center">
   <img src="docs/screenshots/desktop-v05-proxy-pool.png" alt="路由器代理池与全局前置线路二级中转设置（订阅与节点隐私已打码）" width="84%" />
@@ -196,7 +189,7 @@
    <p align="center">
      <img src="docs/screenshots/clash-verge-groups.jpg" alt="Clash Verge 为每个账号策略组选择不同节点" width="76%" />
    </p>
-3. **在叠号中绑定端口并测试**：打开叠号对应账号的 **「账号设置」**，在 **「独立代理（HTTP / SOCKS5）」** 中填入对应本地代理地址（如 `http://127.0.0.1:17891` ～ `http://127.0.0.1:17895`），点击 **「测速查IP」** 验证出口 IP 即可；也可在下方搭配 **「自定义时区」**。
+3. **在MuseDex中绑定端口并测试**：打开MuseDex对应账号的 **「账号设置」**，在 **「独立代理（HTTP / SOCKS5）」** 中填入对应本地代理地址（如 `http://127.0.0.1:17891` ～ `http://127.0.0.1:17895`），点击 **「测速查IP」** 验证出口 IP 即可；也可在下方搭配 **「自定义时区」**。
 
 > **平台补充说明**：Android 由于系统机制限制，暂不支持为每个账号单独配置底层独立代理；macOS / iOS 使用 Shadowrocket（小火箭）无法按端口分流，可使用内置「订阅节点」代理池或支持多 `listeners` 入站的 Clash 类客户端。
 
@@ -221,29 +214,29 @@
    - 发送端在桌面端 **「同步」** 或移动端 **「我的 → 多端加密同步」** 点击 **「开启共享」**，自动过滤 TUN/虚拟网卡并生成二维码（3 分钟或最多 3 次拉取后关闭）。
    - iOS / Android 端在同局域网下点击 **「扫码直接同步」** 即可完成拉取、解密与增量合并；桌面端也可直接粘贴 `maam-sync://...` 同步串拉取。
 3. **官网 / Cloudflare 加密中转通道（默认关闭，按需开启）**：
-   - 跨网络或代理限制局域网直连时，可在发送端勾选 **「启用官网 / Cloudflare 加密中转通道」**（内置默认通道 `https://sync.ldjx7.qzz.io`，也支持自建 `relay-worker/`）。
+   - 跨网络或代理限制局域网直连时，可在发送端勾选 **「启用 Cloudflare 加密中转通道」**（需自建 `relay-worker/` 并填写自己的地址）。
    - 每次同步本地随机生成一次性 256-bit 密钥做 `AES-256-GCM` 端到端加密，密钥仅含于二维码/同步串 `#` 片段中且绝不上传服务端，3 分钟或拉取上限后自动彻底销毁。
 4. **自建实时同步服务 & WebDAV（端到端加密无感同步）**：
    - 切换至 **「云端自动同步」** 标签页选择 **「自建同步服务」**（推荐，支持 WebSocket 毫秒级实时推拉与图片/视频/文件密文传输）或 **「WebDAV」**，输入至少 4 位端到端加密口令即可同步；支持生成 `maam-cloud-cfg://` 配置二维码跨设备一键绑定。
    - 自建部署（零知识，服务端仅存 AES-256-GCM 密文）：
-     - **Cloudflare Workers 一键部署**：[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)（部署后可在控制台环境变量调整 `ALLOW_REGISTER` / `INVITE_CODE` 并绑定自定义域名）。
-     - **Docker 一键启动**：镜像 `ghcr.io/ldjx7/diehao-sync-server:latest`，在 [`sync-server/`](sync-server) 目录运行 `docker compose up -d`。
+     - **Cloudflare Workers 一键部署**：deploy with Wrangler（部署后可在控制台环境变量调整 `ALLOW_REGISTER` / `INVITE_CODE` 并绑定自定义域名）。
+     - **Docker 一键启动**：镜像 build the image yourself from [`sync-server/`](sync-server)，在 [`sync-server/`](sync-server) 目录运行 `docker compose up -d`。
 5. **`.maam` 加密备份文件**：
    - 切换至 **「加密备份文件」** 标签页，设置口令即可导出/导入 `.maam` 加密包，落盘按只增不删原则合并，保留接收端已有数据（支持包含代理、代理池与全局笔记本）。
 
 ### 8. Chrome / Edge 浏览器伴侣扩展（桌面端）
 
 1. 打开桌面端 **设置 → 扩展与通道**，点击 **「应用并启用」** 生成本地配对密钥并启动 `127.0.0.1` 桥接服务。
-2. 点击 **「一键准备扩展目录」**（自动定位并选中 `browser-extension` 文件夹，也可从 GitHub Release 下载 `account-manager-browser-extension.zip` 解压）。
+2. 点击 **「一键准备扩展目录」**（自动定位并选中 `browser-extension` 文件夹，也可从 GitHub Release 下载 `musedex-browser-extension.zip` 解压）。
 3. 点击 **「复制 chrome://extensions」** 在 Chrome / Edge 打开扩展页并开启右上角 **开发者模式**，直接把选中的 `browser-extension` 文件夹拖入扩展页面（或点击「加载未打包的扩展程序」选择该文件夹）。
 4. 点开扩展图标打开侧边栏，填入桌面端显示的 **本地端口** 与 **配对密钥** 并保存连接即可：
-   - **侧栏问答**：选中任意可用叠号账号直接提问，可选附带当前网页内容/截图，并将结果存入全局笔记本。
-   - **网页自动化**：输入操作目标后由选定账号自动分步操作当前标签页；涉及密码输入、付款、删除等高危操作会先弹出人工确认，扩展随叠号版本升级后在空闲时自动热更新重载。
+   - **侧栏问答**：选中任意可用MuseDex账号直接提问，可选附带当前网页内容/截图，并将结果存入全局笔记本。
+   - **网页自动化**：输入操作目标后由选定账号自动分步操作当前标签页；涉及密码输入、付款、删除等高危操作会先弹出人工确认，扩展随MuseDex版本升级后在空闲时自动热更新重载。
 
 ### 9. 外部消息通道与全局笔记本
 
 1. **外部消息通道（桌面端 设置 → 扩展与通道）**：
-   - **微信 iLink**：点击 **「+ 添加微信 iLink」**，勾选绑定目标（某个单聊账号或群聊）与回复模式（智能汇总 / 全部成员回复），使用微信扫码完成绑定后即可通过微信直接向叠号发送指令。
+   - **微信 iLink**：点击 **「+ 添加微信 iLink」**，勾选绑定目标（某个单聊账号或群聊）与回复模式（智能汇总 / 全部成员回复），使用微信扫码完成绑定后即可通过微信直接向MuseDex发送指令。
    - **QQ 机器人**：点击 **「+ 添加 QQ 机器人」**，填入 QQ 开放平台 `AppID` 与 `AppSecret`（按需勾选沙箱模式）并配置发送者白名单后保存启用。
 2. **全局笔记本（左侧栏「笔记本」）**：
    - 支持新建、置顶、标签筛选、Markdown 实时预览与导出 `.md`，聊天中的任意 AI 回复可一键 **「存到笔记本」**，也可从输入框引用笔记发给单聊或写入群聊共享上下文。
@@ -303,7 +296,7 @@
 
 ## 下载与安装
 
-前往 [GitHub Releases](https://github.com/ldjx7/multi-agent-account-manager/releases) 下载对应平台安装包：
+MuseDex 暂时没有官方安装包下载（自己的发布仓库尚未建立）。以下为各平台的构建/安装说明，构建产物命名为 `musedex-*`：
 
 | 平台 | 下载文件 | 架构 / 系统要求 |
 | --- | --- | --- |
@@ -311,30 +304,30 @@
 | Windows | `account-manager-windows-x64-setup.exe` | x64（Windows 10 / 11） |
 | Android | `account-manager-android-universal-release.apk` | 通用 ABI（Android 7.0+） |
 | iOS | `account-manager-ios-unsigned.ipa` | arm64 未签名安装包（iOS 17.0+，需自签） |
-| Chrome 浏览器伴侣扩展 | `account-manager-browser-extension.zip` | Chrome / Edge 解压安装（开发者模式） |
+| Chrome 浏览器伴侣扩展 | `musedex-browser-extension.zip` | Chrome / Edge 解压安装（开发者模式） |
 
 > `account-manager-macos-universal.app.tar.gz` 仅用于 macOS 应用内自动更新，首次安装请下载 `.dmg`。
 
 ### macOS 安装注意事项
 
-1. **拖入应用程序目录**：打开 `account-manager-macos-universal.dmg` 后，请务必将 `叠号.app` 拖入 `/Applications`（应用程序）文件夹再启动。切勿直接在 DMG 挂载镜像中运行，否则无法写入替换，应用内自动更新将改为打开解压目录提示手动替换。
-2. **提示「“叠号”已损坏，无法打开」或「无法验证开发者」**：
+1. **拖入应用程序目录**：打开 `account-manager-macos-universal.dmg` 后，请务必将 `MuseDex.app` 拖入 `/Applications`（应用程序）文件夹再启动。切勿直接在 DMG 挂载镜像中运行，否则无法写入替换，应用内自动更新将改为打开解压目录提示手动替换。
+2. **提示「“MuseDex”已损坏，无法打开」或「无法验证开发者」**：
    - 因未购买 Apple 付费开发者证书签名与公证（Notarization），macOS Gatekeeper 会对浏览器下载的应用附加隔离属性 `com.apple.quarantine`，从而触发「已损坏」拦截提示。
    - **解决方法一（推荐，终端移除隔离属性）**：
 
      ```bash
-     xattr -rd com.apple.quarantine /Applications/叠号.app
+     xattr -rd com.apple.quarantine /Applications/MuseDex.app
      ```
 
      若提示权限不足，可使用：
 
      ```bash
-     sudo xattr -rd com.apple.quarantine /Applications/叠号.app
+     sudo xattr -rd com.apple.quarantine /Applications/MuseDex.app
      ```
 
    - **解决方法二（系统设置放行）**：先点击一次「取消」，随后打开「系统设置 → 隐私与安全性」，在页面底部找到被拦截提示并点击「仍要打开」。
    - 若直接打开 `.dmg` 也提示异常，可先在终端对 `.dmg` 执行一次 `xattr -d com.apple.quarantine ~/Downloads/account-manager-macos-universal.dmg`。
-3. **数据保留**：账号配置保存在 `~/Library/Application Support/com.ldjx.accountmanager/`，Web 登录态保存在系统 `WKWebsiteDataStore` 中。后续覆盖安装或应用内更新均不会丢失已登录账号。
+3. **数据保留**：账号配置保存在 `~/Library/Application Support/dev.musedex.app/`，Web 登录态保存在系统 `WKWebsiteDataStore` 中。后续覆盖安装或应用内更新均不会丢失已登录账号。
 
 ### Windows 安装注意事项
 
@@ -351,7 +344,7 @@
 3. **WebView2 运行时依赖**：
    - 依赖系统内置的 Microsoft Edge WebView2 Runtime。Windows 11 默认已自带；部分精简版或老旧 Windows 10 若首次打开空白或无法启动，请前往 [Microsoft Edge WebView2 官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/) 安装「常青独立安装程序（x64）」。
 4. **安装权限与数据保留**：
-   - 如安装到受系统保护目录需通过 UAC 授权。账号配置与各账号独立 WebView2 数据目录均保存在 `%APPDATA%\com.ldjx.accountmanager\`，覆盖安装或应用内更新均不会清除已有登录状态。
+   - 如安装到受系统保护目录需通过 UAC 授权。账号配置与各账号独立 WebView2 数据目录均保存在 `%APPDATA%\dev.musedex.app\`，覆盖安装或应用内更新均不会清除已有登录状态。
 
 ### Android 安装注意事项
 
@@ -373,7 +366,7 @@
 - **客户端检查更新**：桌面端点击左侧栏底部「更新」按钮，移动端在 **「我的 → 检查更新」** 检查最新版本，可一键下载校验安装（iOS 跳转至发布页下载最新 IPA）；启动后也会静默检查一次并展示红点提醒。
 - **维护者发布新版本**：
   1. 同步更新 `package.json`、`package-lock.json`、`src-tauri/Cargo.toml`、`src-tauri/Cargo.lock` 和 `src-tauri/tauri.conf.json` 中的应用版本号。
-  2. 提交并推送 `v*` 标签（GitHub Actions 将自动编译四端安装包并打包 `account-manager-browser-extension.zip`、生成 `latest.json` 并创建 Release）：
+  2. 提交并推送 `v*` 标签（GitHub Actions 将自动编译四端安装包并打包 `musedex-browser-extension.zip`、生成 `latest.json` 并创建 Release）：
 
      ```bash
      git tag v0.6.0
@@ -398,7 +391,7 @@ cd relay-worker && npx wrangler deploy
 
 ## Token 赞助
 
-如果「叠号」帮你省下了时间，欢迎赞助一点 AI Token 续命 ☕（开源免费、纯属自愿，感谢每一份支持！）
+如果「MuseDex」帮你省下了时间，欢迎赞助一点 AI Token 续命 ☕（开源免费、纯属自愿，感谢每一份支持！）
 
 <p>
   <img src="public/sponsor-wechat.jpg" alt="微信支付二维码" width="200" />
@@ -411,5 +404,5 @@ cd relay-worker && npx wrangler deploy
 ## 参考与致谢
 
 - [qybaihe/botark](https://github.com/qybaihe/botark)：参考了其原生协议直连工作台思路，用于完善 Muse（Noise + Protobuf）、Hark 原生会话收发及富媒体协议回传能力。
-- [Resinat/Resin](https://github.com/Resinat/Resin)：参考了其代理池网关的粘性路由（Sticky Session）与 `{account}` 会话分流设计，用于构建叠号内置路由器代理池与故障自动转移机制。
+- [Resinat/Resin](https://github.com/Resinat/Resin)：参考了其代理池网关的粘性路由（Sticky Session）与 `{account}` 会话分流设计，用于构建MuseDex内置路由器代理池与故障自动转移机制。
 - 本项目已加入并致谢 [LINUX DO](https://linux.do/) 开源社区，基于 [Apache-2.0](LICENSE) 协议开源。

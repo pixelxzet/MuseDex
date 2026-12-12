@@ -1,4 +1,4 @@
-package com.ldjx.accountmanager
+package dev.musedex.app
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -72,7 +72,7 @@ class QrScannerActivity : AppCompatActivity() {
         )
 
         val cancelBtn = Button(this).apply {
-            text = AccountSessionLanguage.text("取消", "Cancel")
+            text = AccountSessionLanguage.text("取消", "Cancel", "Batal")
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.argb(140, 0, 0, 0))
             setOnClickListener {
@@ -90,7 +90,7 @@ class QrScannerActivity : AppCompatActivity() {
         root.addView(cancelBtn, cancelLp)
 
         val titleView = TextView(this).apply {
-            text = AccountSessionLanguage.text("扫码同步", "QR Sync")
+            text = AccountSessionLanguage.text("扫码同步", "QR Sync", "Sinkronisasi QR")
             setTextColor(Color.WHITE)
             textSize = 17f
         }

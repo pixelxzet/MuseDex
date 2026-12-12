@@ -30,9 +30,12 @@ pub const SYNC_BUNDLE_VERSION: u32 = 1;
 pub const PBKDF2_ITERATIONS: u32 = 120_000;
 pub const MAX_SYNC_BODY_BYTES: usize = 16 * 1024 * 1024;
 pub const MAX_RELAY_BODY_BYTES: usize = 2 * 1024 * 1024;
+// MuseDex ships without a default sync relay: the upstream project's relay
+// must not receive MuseDex users' traffic. Sync via relay only works when the
+// user configures their own Cloudflare Worker (or MAAM_RELAY_URL at build time).
 pub const OFFICIAL_RELAY_URL: &str = match option_env!("MAAM_RELAY_URL") {
   Some(v) => v,
-  None => "https://sync.ldjx7.qzz.io",
+  None => "",
 };
 type _HmacCheck = Hmac<Sha256>;
 
@@ -1863,7 +1866,7 @@ pub async fn upload_cloud_sync_bundle(
           "POST",
           "https://api.github.com/gists".to_string(),
           serde_json::json!({
-            "description": "Diehao Encrypted Cloud Sync Vault (AES-256-GCM)",
+            "description": "MuseDex Encrypted Cloud Sync Vault (AES-256-GCM)",
             "public": false,
             "files": files_obj
           })
@@ -2261,7 +2264,7 @@ pub async fn test_webdav_connection(
     return Err("WebDAV 认证失败，请检查账号或应用密码".to_string());
   }
   if head_status == 403 {
-    return Err("WebDAV 目标目录无访问权限（HTTP 403），如使用坚果云请指定子目录（例如 /dav/diehao/）".to_string());
+    return Err("WebDAV 目标目录无访问权限（HTTP 403），如使用坚果云请指定子目录（例如 /dav/musedex/）".to_string());
   }
   let file_exists = (200..300).contains(&head_status);
   let message = if file_exists {
@@ -2465,7 +2468,7 @@ mod tests {
     assert!(normalize_cloudflare_slot_target("https://sync.example.workers.dev", "bad/slot", "12345678").is_err());
 
     assert_eq!(
-      normalize_github_gist_id("https://gist.github.com/ldjx7/0123456789abcdef0123456789abcdef")
+      normalize_github_gist_id("https://gist.github.com/exampleuser/0123456789abcdef0123456789abcdef")
         .unwrap()
         .as_deref(),
       Some("0123456789abcdef0123456789abcdef")

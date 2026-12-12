@@ -1,4 +1,4 @@
-package com.ldjx.accountmanager
+package dev.musedex.app
 
 import android.app.Activity
 import android.content.Intent

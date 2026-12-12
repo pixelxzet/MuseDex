@@ -1,11 +1,11 @@
-# Diehao Sync Server (`diehao-sync-server`)
+# MuseDex Sync Server (`musedex-sync-server`)
 
-Self-hosted, zero-knowledge multi-device sync backend for **Diehao (Multi-Agent Account Manager)**.
+Self-hosted, zero-knowledge multi-device sync backend for **MuseDex**.
 Supports user/device authentication, optimistic-locked encrypted snapshots, incremental encrypted event logs (group chats, direct chats, notes), WebSocket realtime push, and encrypted blob storage.
 
 ## Quick Start (Docker)
 
-Uses prebuilt multi-arch image `ghcr.io/ldjx7/diehao-sync-server:latest` (`linux/amd64`, `linux/arm64`):
+Build the image locally (MuseDex does not publish a prebuilt image yet):
 
 ```bash
 cd sync-server
@@ -16,7 +16,7 @@ Server listens on `http://0.0.0.0:8787` by default. Put Nginx / Caddy / Cloudfla
 
 ## One-Click Deploy (Cloudflare Workers)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ldjx7/multi-agent-account-manager/tree/main/sync-server-cf)
+deploy with Wrangler
 
 After deploying, adjust `ALLOW_REGISTER` / `INVITE_CODE` or bind a custom domain in the Cloudflare Dashboard (`sync-server-cf/`).
 
