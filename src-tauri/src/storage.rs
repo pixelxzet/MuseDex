@@ -2,7 +2,7 @@ use crate::providers::ProviderId;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
-use std::fs::{self, File};
+use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -2815,9 +2815,40 @@ fn migrate_from_value(root: Value) -> Result<(AccountsStoreFile, bool), String> 
   ))
 }
 
+/// The store holds plaintext secrets (WebDAV password, bot tokens, API keys,
+/// credentialed proxy URLs, the sync passphrase), so on Unix the data
+/// directory is restricted to the owner (0700) and the store file itself to
+/// owner read/write (0600). Best effort: a filesystem that cannot express
+/// these modes must not block saving. On Windows the per-user app-data
+/// directory already carries a user-only ACL by default; see
+/// docs/security-local-secrets.md for the remaining gap.
+#[cfg(unix)]
+fn restrict_permissions(path: &Path, mode: u32) {
+  use std::os::unix::fs::PermissionsExt;
+  let _ = fs::set_permissions(path, fs::Permissions::from_mode(mode));
+}
+
+#[cfg(not(unix))]
+fn restrict_permissions(_path: &Path, _mode: u32) {}
+
+/// Tighten permissions on an existing store file and its parent directory.
+/// Called on load so stores written by older versions (world-readable under a
+/// typical umask) are repaired in place, and after every save.
+fn harden_store_permissions(path: &Path) {
+  if let Some(parent) = path.parent() {
+    if !parent.as_os_str().is_empty() {
+      restrict_permissions(parent, 0o700);
+    }
+  }
+  restrict_permissions(path, 0o600);
+}
+
 pub fn save_store_atomic(path: &Path, store: &AccountsStoreFile) -> Result<(), String> {
   if let Some(parent) = path.parent() {
     fs::create_dir_all(parent).map_err(|e| format!("创建配置目录失败: {e}"))?;
+    if !parent.as_os_str().is_empty() {
+      restrict_permissions(parent, 0o700);
+    }
   }
   let bytes = serde_json::to_vec_pretty(store).map_err(|e| format!("序列化配置失败: {e}"))?;
   let tmp_name = format!(
@@ -2827,7 +2858,18 @@ pub fn save_store_atomic(path: &Path, store: &AccountsStoreFile) -> Result<(), S
   let tmp_path = path.with_file_name(tmp_name);
 
   {
-    let mut file = File::create(&tmp_path).map_err(|e| format!("创建临时配置文件失败: {e}"))?;
+    // Create the temp file owner-only from the start so the secrets are
+    // never briefly world-readable before the rename.
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+      use std::os::unix::fs::OpenOptionsExt;
+      options.mode(0o600);
+    }
+    let mut file = options
+      .open(&tmp_path)
+      .map_err(|e| format!("创建临时配置文件失败: {e}"))?;
     file
       .write_all(&bytes)
       .map_err(|e| format!("写入临时配置文件失败: {e}"))?;
@@ -2839,10 +2881,17 @@ pub fn save_store_atomic(path: &Path, store: &AccountsStoreFile) -> Result<(), S
   fs::rename(&tmp_path, path).map_err(|e| {
     let _ = fs::remove_file(&tmp_path);
     format!("原子替换 accounts.json 失败: {e}")
-  })
+  })?;
+  harden_store_permissions(path);
+  Ok(())
 }
 
 pub fn load_or_migrate_store(path: &Path) -> LoadedAccountsStore {
+  if path.exists() {
+    // Repair permissions on stores written by older versions before reading
+    // the secrets back in.
+    harden_store_permissions(path);
+  }
   if !path.exists() {
     return LoadedAccountsStore {
       store: AccountsStoreFile::default(),
@@ -2914,7 +2963,8 @@ pub fn load_or_migrate_store(path: &Path) -> LoadedAccountsStore {
 #[cfg(test)]
 mod tests {
   use super::{
-    format_cue_role_uuid, migrate_from_value, parse_cue_role_uuid, GroupWorkflowMode, STORE_VERSION,
+    format_cue_role_uuid, migrate_from_value, parse_cue_role_uuid, GroupWorkflowMode, Uuid,
+    STORE_VERSION,
   };
   use serde_json::json;
 
@@ -3695,5 +3745,93 @@ mod tests {
     assert!(!ExternalAgentRecord::is_local_only_endpoint("https://api.openai.com/v1"));
     assert!(!ExternalAgentRecord::is_local_only_endpoint("https://openrouter.ai/api/v1"));
     assert!(!ExternalAgentRecord::is_local_only_endpoint(""));
+  }
+
+  #[cfg(unix)]
+  fn mode_of(path: &std::path::Path) -> u32 {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(path)
+      .expect("metadata")
+      .permissions()
+      .mode()
+      & 0o777
+  }
+
+  #[test]
+  fn save_and_load_store_roundtrip_preserves_secrets() {
+    use super::{load_or_migrate_store, save_store_atomic, AccountsStoreFile};
+    let temp_dir =
+      std::env::temp_dir().join(format!("musedex-storage-roundtrip-{}", Uuid::new_v4()));
+    let store_path = temp_dir.join("data").join("accounts.json");
+
+    let mut store = AccountsStoreFile::default();
+    store.settings.webdav.password = "webdav-secret".to_string();
+    store.settings.webdav.sync_passphrase = "sync-secret".to_string();
+    save_store_atomic(&store_path, &store).expect("save store");
+
+    let loaded = load_or_migrate_store(&store_path);
+    assert!(loaded.startup_notice.is_none());
+    assert_eq!(loaded.store.settings.webdav.password, "webdav-secret");
+    assert_eq!(loaded.store.settings.webdav.sync_passphrase, "sync-secret");
+
+    let _ = std::fs::remove_dir_all(&temp_dir);
+  }
+
+  #[cfg(unix)]
+  #[test]
+  fn saved_store_file_and_directory_are_owner_only() {
+    use super::{save_store_atomic, AccountsStoreFile};
+    let temp_dir =
+      std::env::temp_dir().join(format!("musedex-storage-perms-{}", Uuid::new_v4()));
+    let data_dir = temp_dir.join("data");
+    let store_path = data_dir.join("accounts.json");
+
+    save_store_atomic(&store_path, &AccountsStoreFile::default()).expect("save store");
+
+    assert_eq!(mode_of(&store_path), 0o600);
+    assert_eq!(mode_of(&data_dir), 0o700);
+
+    let _ = std::fs::remove_dir_all(&temp_dir);
+  }
+
+  #[cfg(unix)]
+  #[test]
+  fn load_repairs_permissions_of_legacy_store() {
+    use super::{load_or_migrate_store, save_store_atomic, AccountsStoreFile};
+    use std::os::unix::fs::PermissionsExt;
+    let temp_dir =
+      std::env::temp_dir().join(format!("musedex-storage-legacy-{}", Uuid::new_v4()));
+    let data_dir = temp_dir.join("data");
+    let store_path = data_dir.join("accounts.json");
+
+    save_store_atomic(&store_path, &AccountsStoreFile::default()).expect("save store");
+    // Simulate a store written by an older version under a typical umask.
+    std::fs::set_permissions(&store_path, std::fs::Permissions::from_mode(0o644))
+      .expect("loosen file mode");
+    std::fs::set_permissions(&data_dir, std::fs::Permissions::from_mode(0o755))
+      .expect("loosen dir mode");
+
+    let loaded = load_or_migrate_store(&store_path);
+    assert!(loaded.startup_notice.is_none());
+    assert_eq!(mode_of(&store_path), 0o600);
+    assert_eq!(mode_of(&data_dir), 0o700);
+
+    let _ = std::fs::remove_dir_all(&temp_dir);
+  }
+
+  #[test]
+  fn corrupted_store_falls_back_with_notice() {
+    use super::load_or_migrate_store;
+    let temp_dir =
+      std::env::temp_dir().join(format!("musedex-storage-corrupt-{}", Uuid::new_v4()));
+    std::fs::create_dir_all(&temp_dir).expect("create temp dir");
+    let store_path = temp_dir.join("accounts.json");
+    std::fs::write(&store_path, "{ this is not json").expect("write corrupted store");
+
+    let loaded = load_or_migrate_store(&store_path);
+    assert!(loaded.store.accounts.is_empty());
+    assert!(loaded.startup_notice.is_some());
+
+    let _ = std::fs::remove_dir_all(&temp_dir);
   }
 }
